@@ -22,6 +22,9 @@
     --detail-color: #F97316;
     --bouton-color:#EA580C;
     --autre-color:#0d6efd;
+    --police-titre: "Nunito", sans-serif;
+    --police-para: "Montserrat", sans-serif;
+
 }
 
 body{
@@ -38,7 +41,7 @@ body{
     border-radius: 30px;
     margin-top: 25px;
     box-shadow: 0 15px 35px rgba(88, 160, 242, 0.25);
-    z-index: 1000; 
+    z-index: 100; 
     transition: all .45s ease;
     background: var(--bg-color);
     width: 100%;
@@ -114,61 +117,6 @@ transition: background 0.3s;
     display: none;
 }
 
-@media (max-width: 1024px) {
-    .menu-btn{
-        display: flex;
-        align-self: center;
-    }
-    header nav {
-        display: none;
-    }
-    header nav.open {
-        display: block;
-        width: 100%;
-        flex-basis: 100%;
-    }
-    header nav.open ul{
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        align-items: flex-start;
-        margin: 0;
-        padding: 16px 0 0 0;
-        list-style: none;
-    }
-
-    header nav.open ul li{
-        width: 100%;
-    }
-    .header0 {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        padding: 16px 20px;
-    }
-
-    .header-droite {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-    }
-
-    .icone-social {
-        display: block;
-        color: var(--text-color);
-        font-size: 22px;
-    }
-
-    .icone-social:hover {
-        color: var(--autre-color);
-    }
-
-    .header0 .logo, .menu-btn{
-        margin: 0;
-        padding: 0;
-    }
-}
 
 .logo a{
     font-size: 20px;
@@ -244,7 +192,7 @@ main{
     background-size: cover;
     background-position: center;
     display: flex;
-    align-items: center;
+    /* align-items: center; */
     justify-content: flex-start;
     border-bottom: 1px solid rgb(234, 233, 233);
     box-shadow: 0 5px 5px rgba(88, 160, 242, 0.25);
@@ -255,6 +203,197 @@ main{
     overflow: hidden;
 
 }
+
+.hero-contenu{
+    position: relative;
+    z-index: 3;
+}
+
+.panneau-blanc {
+    position: absolute;
+    top: 24px;
+    bottom: 0;
+    right: 24px;
+    width: 45%;
+    box-sizing: border-box;
+    padding: 40px 40px 40px 14%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    background: var(--text-clair);
+    border-radius:24px 24px 0px 0;
+    z-index: 1;
+}
+
+.point {
+    display: flex; 
+    align-items: center;
+    gap: 8px;
+}
+
+.point-rond {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--autre-color);
+}
+
+.point h4{
+    margin: 0;
+    font-family: var(--police-para);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--autre-color);
+}
+
+.point-paragraphe h3{
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text-color);
+}
+
+.point-couleur {
+    color: var(--autre-color);
+}
+
+.para {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #64748B;
+}
+
+.temoignage{
+    margin-top: 20px;
+}
+
+.temoin {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.temoin-initiales{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--degrade-clair);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.temoin-nom {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-color);
+}
+
+.temoin-role {
+    margin: 0;
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.temoin-texte{
+    margin: 14px 0 8px;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.etoile {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--autre-color);
+}
+
+.hero-photo {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 40%;
+    height: 94%;
+    z-index: 2;
+  }
+  
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+.abdou{
+    padding-top: 20px;
+    padding-left: 30px;
+    padding-bottom: 20px;
+    border: 1px solid rgb(243, 243, 243);
+    border-radius: 24px;
+    justify-content: center;
+    box-shadow: 0 12px 12px rgb(169, 198, 248); 
+
+}
+
+.reseaux {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translate(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 3;
+}
+
+.ressau {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--text-clair);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.ressau:hover{
+    background: var(--autre-color);
+    transform: translateY(-3px);
+}
+
+.ressau.linkedin{
+    background: var(--autre-color);
+    border-color: var(--autre-color);
+    color: var(--text-clair);
+}
+
+.ressau.linkedin:hover{
+    background: var(--autre-color);
+    border-color:#0EA5E9 ;
+    color: var(--text-clair)
+}
+
+
+
 
 .hero-cadre{
     box-sizing: border-box;
@@ -290,31 +429,156 @@ main{
     box-shadow: 0 6px 14px rgb(234, 88, 12, 0.3);
 }
 
-.lide{
-
-    margin-bottom: 20px;
+.name {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--text-clair);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 150px;
+    margin-left: 50px;
 }
 
-.uno{
+.home h1{
+    font-size: 60px;
+    margin-top: 30px;
+    margin-left: 50px;
+    font-family: "Nunito", sans-serif;
+    font-weight: 900;
+    color: var(--text-clair);
+}
 
-    display: inline-block;
-    margin-left: 15px;
-    height: 32px;
-    padding: 0 15px;
-    line-height: 32px;
-    font-size: 20px;
-    font-weight: 600;
-    border-radius: 5px;
+.bouton-contour{
+    display: flex;
+    margin-top: 15px;
+    margin-left: 30px;
+    background: var(--degrade-clair);
+    padding: 15px 30px;
+    color: var(--text-color);
+    width: 100%;
+    align-items: center;
+    border: 1px solid var(--main-color);
+    border-radius: 50px;
+    transition: all 0.3s ease;
+
+}
+
+.bouton-contour:hover a,
+.bouton-contour:hover i{
+    color: #FFFFFF;
+}
+
+.bouton-contour a{
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.bouton-contour:hover{
     background: var(--main-color);
-    color: var(--second-bg-color);
+    color: #FFFFFF;
+}
+
+.bouton-contour i{
+    margin-top: 5px;
+    margin-left: 10px;
+}
+
+.stats {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    margin-top: 40px;
+    margin-left: 40px;
+    position: relative;
+    z-index: 3;
 
 }
 
-.duoso{
-    display: inline-block;
-    color: var(--texte-color);
-    font-size: 20px;
-    font-weight: 500;
+.stat-carte {
+    box-sizing: border-box;
+    width: 220px;
+    flex: 0 0 220px;
+    min-height: 150px;
+    position: relative;
+    padding: 10px 28px;
+    min-width: 0;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.stat-entete{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+
+.stat-titre{
+    margin: 0;
+    color: var(--text-clair);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.stat-chiffre {
+    margin: 8px 0 0;
+    color: var(--text-clair);
+    font-family: "Nunito", sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.stat-point{
+    position: static;
+    flex-shrink: 0;
+    top:22px;
+    right: 22px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+
+}
+
+.stat-point.vert {
+    margin-top: 20px;
+    background: var(--autre-color);
+    animation: pulse-vert 1.8s infinite;
+}
+
+.stat-point.rouge {
+    margin-top: 20px;
+    background: #EF4444;
+    animation: pulse-rouge 1.8s infinite;
+}
+
+
+
+@keyframes pulse-vert {
+    0% {box-shadow:0 0 0 0 rgba(20, 73, 233, 0.7) }
+    70% {box-shadow:0 0 0 10px rgba(20, 73, 233, 0) }
+    100% {box-shadow:0 0 0 0 rgba(20, 73, 233, 0) }
+}
+
+@keyframes pulse-rouge {
+    0% {box-shadow:0 0 0 0 rgba(239, 68, 68, 0.7) }
+    70% {box-shadow:0 0 0 10px rgba(239, 68, 68, 0) }
+    100% {box-shadow:0 0 0 0 rgba(239, 68, 68, 0) }
 }
 
 .home p{
@@ -331,6 +595,52 @@ main{
     margin-right: 15px;
 }
 
+.tech,
+.etincelle,
+.points-deco,
+.coin,
+.curseur { display: none; }
+
+@keyframes flotte {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Bouton de chat */
+.chat-btn {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--autre-color);
+    color: #FFFFFF;
+    font-size: 22px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(12, 108, 234, 0.35);
+  }
+
+  .chat-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #22C55E;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
 /* Nos Services */
 
 .one1 h2{
@@ -346,3 +656,549 @@ main{
     display: flex;
     justify-content: center;
 }
+
+/* SECTION PROBLEME */
+
+.Probleme{
+    margin: 50px 10% 0 10%;
+}
+
+.etiquette {
+    display: inline-block;
+    width: fit-content;
+    padding: 10px 22px;
+    border-radius: 50px;
+    background: rgb(20, 22, 39);
+    color: #FFFFFF;
+    font-family: var(--police-para);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 14px rgba(20, 22, 39, 0.25);
+  }
+
+.Probleme-titre{
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--police-para);
+}
+
+/* MObile et tablete */
+
+@media (max-width: 1024px) {
+    .menu-btn{
+        display: flex;
+        align-self: center;
+    }
+    header nav {
+        display: none;
+    }
+    header nav.open {
+        display: block;
+        width: 100%;
+        flex-basis: 100%;
+    }
+    header nav.open ul{
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+        margin: 0;
+        padding: 16px 0 0 0;
+        list-style: none;
+    }
+
+    header nav.open ul li{
+        width: 100%;
+    }
+    .header0 {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+    }
+
+    .header-droite {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .icone-social {
+        display: block;
+        color: var(--text-color);
+        font-size: 22px;
+    }
+
+    .icone-social:hover {
+        color: var(--autre-color);
+    }
+
+    .header0 .logo, .menu-btn{
+        margin: 0;
+        padding: 0;
+    }
+
+    .panneau-blanc{
+        width: 48%;
+        padding: 32px 24px 32px 14%;
+    }
+
+    .point-paragraphe h3{
+        font-size: 20px;
+    }
+
+    .temoin-texte {
+        font-size: 13px;
+    }
+
+    .hero-photo {
+        right: 36%;
+        height: 80%;
+    }
+
+    
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+    .panneau-blanc,
+    .stats,
+    .reseaux,
+    .hero .bouton-contour,
+    .Accueil .bouton-contour { display: none ; }
+  
+    /* Plus de fond bleu ni de contour, et moins d'espace en haut */
+    .hero-cadre {
+      background: none ;
+      border: none ;
+      box-shadow: none ;
+      padding: 0 ;
+      margin: 50px 12px 0;
+    }
+  
+    .hero,
+    .Accueil,
+    .home {
+      background: none ;
+      box-shadow: none;
+      min-height: 0;
+      height: auto;
+      padding: 0;
+      margin: 0 ;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+    }
+  
+    .home > .col { padding-top: 0 !important; margin-top: 0 !important; }
+  
+    .badge {
+      color: #1D4ED8 !important;
+      background: #DBEAFE !important;
+      border: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  
+    /* Titre dans son cadre, avec la déco */
+    .titre-cadre {
+      position: relative;
+      width: fit-content;
+      max-width: 300px;
+      margin: 24px auto 0;
+    }
+  
+    .titre-cadre .titre-principal {
+      margin: 0;
+      padding: 16px 24px;
+      border: 1.5px solid #1D4ED8;
+      font-size: 28px !important;
+      line-height: 1.25;
+      text-align: center;
+      color: #0A2540 !important;
+    }
+  
+    .titre-principal br { display: none; }
+    .mot-couleur { color: #1D4ED8; }
+  
+    .coin {
+      position: absolute;
+      display: block;
+      width: 10px;
+      height: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #1D4ED8;
+    }
+  
+    .c1 { top: -5px; left: -5px; }
+    .c2 { top: -5px; right: -5px; }
+    .c3 { bottom: -5px; left: -5px; }
+    .c4 { bottom: -5px; right: -5px; }
+  
+    .curseur {
+      position: absolute;
+      display: block;
+      right: -24px;
+      bottom: -26px;
+      font-size: 20px;
+      color: #1D4ED8;
+      transform: rotate(225deg);
+    }
+  
+    .e3 { top: -16px; right: -28px; }
+  
+    /* Photo plus petite, qui se fond dans le blanc */
+    .hero-photo {
+      position: relative ;
+      left: auto ;
+      right: auto ;
+      bottom: auto ;
+      transform: none ;
+      width: 100%;
+      max-width: 260px;
+      height: auto ;
+      min-height: 260px;
+      margin: 36px auto 0;
+    }
+  
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    }
+  
+    /* Les icônes autour de la photo */
+    .tech {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(10, 37, 64, 0.15);
+      font-size: 21px;
+      animation: flotte 3s ease-in-out infinite;
+    }
+  
+    .tech-wp { left: 3%; top: 38%; color: #21759B; }
+    .tech-react { right: -4%; top: 26%; color: #38BDF8; animation-delay: 0.5s; }
+    .tech-node { right: 4%; top: 52%; color: #3C873A; animation-delay: 1s; }
+    .tech-js { left: 4%; top: 60%; color: #F59E0B; animation-delay: 1.5s; }
+    .tech-html { left: 14%; top: 12%; color: #E34F26; animation-delay: 2s; }
+    .tech-css { right: 12%; top: 8%; color: #1572B6; animation-delay: 2.5s; }
+  
+    .etincelle { position: absolute; display: block; font-size: 18px; color: #1D4ED8; }
+    .e1 { top: 4%; right: -6%; }
+    .e2 { bottom: 22%; left: -8%; }
+  
+    .points-deco {
+      position: absolute;
+      display: block;
+      left: -8px;
+      top: 68%;
+      width: 60px;
+      height: 60px;
+      background-image: radial-gradient(#93C5FD 1.5px, transparent 1.5px);
+      background-size: 10px 10px;
+    }
+
+    
+        /* 1. Le div du nom disparaît sur mobile */
+        .badge { display: none !important; }
+      
+        /* 2. Plus de padding ni de margin en haut, sur la page d'accueil seulement */
+        body:has(.hero-cadre),
+        body:has(.hero-cadre) main {
+          padding-top: 0 !important;
+          margin-top: 0 !important;
+        }
+      
+        .hero-cadre {
+          margin-top: 140px !important;
+          padding-top: 0 !important;
+        }
+      
+        .Accueil,
+        .hero,
+        .home,
+        .home > .col {
+          padding-top: 0 !important;
+          margin-top: 0 !important;
+          min-height: 0 !important;
+        }
+      
+        .titre-cadre { margin-top: 0 !important; }
+      
+        /* 3. Les icônes sont de retour */
+        .tech { display: flex !important; }
+        .etincelle,
+        .points-deco { display: block !important; }
+      
+        
+            /* Mêmes marges et même largeur partout */
+            .hero-cadre,
+            .Accueil,
+            .home {
+              --bs-gutter-x: 0;
+              box-sizing: border-box;
+              width: 100% !important;
+              max-width: 100% !important;
+              margin-left: 0 !important;
+              margin-right: 0 !important;
+              padding-left: 0 !important;
+              padding-right: 0 !important;
+            }
+          
+            .home {
+              display: flex !important;
+              flex-direction: column !important;
+              align-items: center !important;
+              justify-content: flex-start !important;
+              text-align: center !important;
+            }
+          
+            .home > * {
+              box-sizing: border-box;
+              flex: 0 0 auto !important;
+              width: 100% !important;
+              max-width: 100% !important;
+              margin-left: 0 !important;
+              margin-right: 0 !important;
+              padding-left: 0 !important;
+              padding-right: 0 !important;
+              left: auto !important;
+              right: auto !important;
+              transform: none !important;
+            }
+          
+            .home > .col {
+              display: flex !important;
+              flex-direction: column !important;
+              align-items: center !important;
+            }
+          
+            /* Titre : exactement au milieu */
+            .titre-cadre {
+              width: fit-content !important;
+              max-width: 290px !important;
+              margin-left: auto !important;
+              margin-right: auto !important;
+              left: auto !important;
+              right: auto !important;
+            }
+          
+            /* Photo : exactement au milieu */
+            .home > .hero-photo {
+              position: relative !important;
+              width: 100% !important;
+              max-width: 300px !important;
+              margin-left: auto !important;
+              margin-right: auto !important;
+            }
+          
+            .hero-photo img {
+              display: block;
+              width: 100%;
+              margin: 0 auto;
+            }
+            
+            /* Le nom : fond bleu ciel, contour et texte blancs, animation */
+  .name {
+    display: inline-block !important;
+    margin: 0 auto 24px !important;
+    padding: 9px 20px !important;
+    border-radius: 50px !important;
+    background: var(--autre-color) !important;
+    border: 1.5px solid #FFFFFF !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 1px 2px rgba(10, 37, 64, 0.35);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: nom-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes nom-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Le titre : bien au milieu */
+  .home :has(.titre-cadre) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    text-align: center !important;
+  }
+
+  .titre-cadre {
+    width: fit-content !important;
+    max-width: min(290px, calc(100% - 48px)) !important;
+    margin: 0 auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+  }
+  }
+
+  /* ===== ORDINATEUR + TABLETTE ===== */
+@media (min-width: 768px) {
+
+  /* La section suit son contenu, elle n'a plus la hauteur de l'écran */
+  .hero-cadre .Accueil {
+    height: auto;
+    min-height: 700px;
+  }
+
+  /* Les p du panneau perdent la marge de 25px */
+  .home .panneau-blanc p { margin: 0; }
+  .home .panneau-blanc .temoin-texte { margin: 12px 0 8px; }
+
+  /* Panneau blanc : le texte reste toujours dedans */
+  .home > .panneau-blanc {
+    top: 24px;
+    bottom: 0;
+    left: auto;
+    right: 24px;
+    width: 46%;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 36px 32px 36px calc(12% + 40px);
+    overflow: hidden;
+  }
+
+  .home > .panneau-blanc > :first-child { margin-top: auto; }
+  .home > .panneau-blanc > :last-child { margin-bottom: auto; }
+
+  .panneau-blanc .point-paragraphe h3 { font-size: clamp(19px, 1.9vw, 26px); }
+  .panneau-blanc .para { font-size: clamp(13px, 1.1vw, 15px); }
+  .panneau-blanc .temoin-texte { font-size: clamp(12px, 1.05vw, 14px); }
+
+  /* Photo : poussée à gauche, elle ne touche plus le texte */
+  .home > .hero-photo {
+    top: auto;
+    bottom: 0;
+    left: 28%;
+    right: auto;
+    width: 38%;
+    height: 94%;
+    transform: none;
+  }
+}
+
+/* ===== ORDINATEUR : tailles qui s'adaptent à l'écran ===== */
+@media (min-width: 1025px) {
+  .home h1 { font-size: clamp(40px, 4.2vw, 60px); }
+
+  .home .stat-carte {
+    width: clamp(150px, 15vw, 220px);
+    flex: 0 0 clamp(150px, 15vw, 220px);
+  }
+
+  .home .stat-chiffre { font-size: clamp(26px, 2.6vw, 35px); }
+}
+
+/* ===== TABLETTE : plus courte et tout est réduit ===== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-cadre .Accueil { min-height: 620px; }
+
+  .home .name {
+    margin-top: 70px;
+    margin-left: 32px;
+    padding: 8px 16px;
+    font-size: 11px;
+  }
+
+  .home h1 {
+    font-size: 40px;
+    margin-top: 20px;
+    margin-left: 32px;
+  }
+
+  .home .bouton-contour {
+    width: fit-content;
+    margin-left: 32px;
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+
+  .home .stats {
+    margin-top: 28px;
+    margin-left: 32px;
+    gap: 12px;
+  }
+
+  .home .stat-carte {
+    width: 125px;
+    flex: 0 0 125px;
+    min-height: 100px;
+    padding: 8px 16px;
+  }
+
+  .home .stat-titre { font-size: 10px; letter-spacing: 1px; }
+  .home .stat-chiffre { font-size: 24px; }
+
+  .home > .panneau-blanc {
+    gap: 10px;
+    padding: 28px 20px 28px calc(10% + 16px);
+  }
+
+  .panneau-blanc .point-paragraphe h3 { font-size: 17px; }
+  .panneau-blanc .para { font-size: 12px; }
+  .panneau-blanc .temoin-texte { font-size: 12px; }
+
+  .home > .hero-photo {
+    left: 22%;
+    width: 38%;
+    height: 88%;
+  }
+}
+@media (max-width: 767px) {
+    .hero-photo { position: relative; }
+
+  .hero-photo .tech {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(10, 37, 64, 0.15);
+    font-size: 21px;
+    animation: flotte 3s ease-in-out infinite;
+  }
+
+  .hero-photo .tech-html  { top: 2%;  left: 6px;  right: auto; color: #E34F26; animation-delay: 0s; }
+  .hero-photo .tech-css   { top: 2%;  right: 6px; left: auto;  color: #1572B6; animation-delay: 0.4s; }
+  .hero-photo .tech-wp    { top: 27%; left: 6px;  right: auto; color: #21759B; animation-delay: 0.8s; }
+  .hero-photo .tech-react { top: 27%; right: 6px; left: auto;  color: #38BDF8; animation-delay: 1.2s; }
+  .hero-photo .tech-js    { top: 52%; left: 6px;  right: auto; color: #F59E0B; animation-delay: 1.6s; }
+  .hero-photo .tech-node  { top: 52%; right: 6px; left: auto;  color: #3C873A; animation-delay: 2s; }
+
+  .hero-photo .tech-php {
+    top: 77%;
+    left: 50%;
+    right: auto;
+    margin-left: -21px;
+    color: #777BB4;
+    animation-delay: 2.4s;
+  }
+  }
